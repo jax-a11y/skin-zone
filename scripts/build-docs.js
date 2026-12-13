@@ -179,7 +179,15 @@ function generateIndexHtml() {
         previousText: 'Previous',
         nextText: 'Next',
         crossChapter: true
-      }
+      },
+      plugins: [
+        // docsify rewrites document.title to the active sidebar item; keep the site title
+        function (hook) {
+          hook.doneEach(function () {
+            document.title = 'Skin Zone Documentation';
+          });
+        }
+      ]
     };
   </script>
   <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
