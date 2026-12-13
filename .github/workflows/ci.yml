@@ -191,7 +191,9 @@ jobs:
   # ============================================
   e2e:
     name: E2E Tests
-    runs-on: ubuntu-latest
+    # Pinned: the Playwright version in package-lock.json cannot install Chromium on
+    # ubuntu-26.04 (current ubuntu-latest). Return to ubuntu-latest after upgrading Playwright.
+    runs-on: ubuntu-24.04
     needs: [setup, build-docs]
     permissions:
       contents: read
