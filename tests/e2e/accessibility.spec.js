@@ -53,7 +53,7 @@ test.describe('Responsive Design', () => {
     
     expect(response?.status()).toBe(200);
     
-    const app = page.locator('#app');
+    const app = page.locator('#app, main').first();
     await expect(app).toBeVisible();
   });
 

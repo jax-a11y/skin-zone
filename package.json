@@ -11,7 +11,7 @@
     "test:quality": "npm run lint:md && npm run check:images && npm run check:architecture",
     "test:links": "node tests/check-links.js",
     "test:links:internal": "node tests/check-links.js --internal-only",
-    "test:unit": "node --test tests/unit/**/*.test.js",
+    "test:unit": "node --test tests/unit/*.test.js",
     "test:e2e": "npx playwright test",
     "test:e2e:headed": "npx playwright test --headed",
     "lint:md": "npx markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#docs\"",

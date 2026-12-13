@@ -21,8 +21,8 @@ test.describe('Documentation Site Navigation', () => {
     await page.goto('/');
     await page.waitForLoadState('domcontentloaded');
     
-    // The #app div should exist
-    const app = page.locator('#app');
+    // #app before docsify boots; docsify replaces it with <main>
+    const app = page.locator('#app, main').first();
     await expect(app).toBeVisible();
   });
 
